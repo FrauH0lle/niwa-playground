@@ -10,3 +10,10 @@ class HelloTest(unittest.TestCase):
                 result = subprocess.run([sys.executable, "hello.py", *args],
                                         check=True, capture_output=True, text=True)
                 self.assertEqual(result.stdout, expected + "\n")
+
+    def test_version(self):
+        for flag in ("-V", "--version"):
+            with self.subTest(flag=flag):
+                result = subprocess.run([sys.executable, "hello.py", flag],
+                                        check=True, capture_output=True, text=True)
+                self.assertEqual(result.stdout, "hello 1.0.0\n")
